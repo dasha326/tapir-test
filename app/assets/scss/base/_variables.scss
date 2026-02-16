@@ -1,0 +1,86 @@
+:root{
+  --header-height: 0px;
+}
+$image-path: '~/public/images/';
+
+//Font weight
+$weight-black: 900;
+$weight-extra-bold: 800;
+$weight-bold: 700;
+$weight-semi-bold: 600;
+$weight-medium: 500;
+$weight-normal: 400;
+$weight-light: 300;
+$weight-extra-light: 200;
+$weight-thin: 100;
+
+// Typography
+$font-family-base: 'Golos Text', Arial, sans-serif;
+$base-line-height: 1.5;
+$headings-line-height: 1.2;
+
+// Font Sizes
+$titles: (
+        h1: 64,
+        h2: 42,
+);
+$titles-mob: (
+        h1: 26,
+        h2: 24,
+);
+
+
+// Colors
+$color-primary: #fd0101;
+$color-secondary: #000000;
+$white: #ffffff;
+
+$base-bg: $white;
+$color-bg: #000000;
+
+$text-color-primary: #000000;
+
+$color-grey: #F5F5F5;
+$color-grey-dark: #6F6F6F;
+
+//Border
+$color-border: 1px solid $color-secondary;
+
+//Other
+$trans-duration: .35s;
+$trans-easing: ease-in-out;
+$trans-primary: $trans-duration $trans-easing;
+
+$container-padding: 16px;
+
+//Grid
+$grid-breakpoints: (
+        xxs: 360px,
+        xs: 480px,
+        sm: 576px,
+        md: 768px,
+        mlg: 920px,
+        lg: 992px,
+        mxl: 1100px,
+        xl: 1220px,
+        xxl: 1440px
+);
+
+$container-max-widths: (
+        sm: 100%,
+        xxs: 100%,
+        md: 100%,
+        mlg: 100%,
+        lg: 1092px,
+        mxl: 1092px,
+        xl: 1200px,
+        xxl: 1320px + $container-padding * 2
+);
+
+//- Btn
+$btn-font-family: $font-family-base;
+$btn-font-weight: $weight-normal;
+$btn-font-size: 14px;
+$btn-padding-y: 9px;
+$btn-padding-x: 24px;
+$btn-min-height: 40px;

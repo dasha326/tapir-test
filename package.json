@@ -1,0 +1,24 @@
+{
+  "name": "tapir-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "nuxt": "^4.0.0",
+    "vue": "latest",
+    "vue-router": "latest"
+  },
+  "devDependencies": {
+    "sass": "^1.79.4",
+    "sass-embedded": "^1.79.4",
+    "typescript": "^5.0.0",
+    "vue-tsc": "^2.0.0"
+  }
+}

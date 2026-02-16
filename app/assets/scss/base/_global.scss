@@ -1,0 +1,145 @@
+@use 'sass:map';
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: calc(var(--vh, 1vh) * 100);
+  margin: 0;
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  font-family: $font-family-base;
+  font-weight: $weight-normal;
+  font-size: 14px;
+  line-height: $base-line-height;
+  color: $text-color-primary;
+  background-color: $base-bg;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex-grow: 1;
+  min-height: calc(var(--vh, 1vh) * 100 - var(--header-height));
+  &:has(.index-page) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+picture {
+  display: contents;
+}
+svg {
+  fill: currentColor;
+}
+img {
+  max-width: 100%;
+  object-fit: contain;
+  vertical-align: middle;
+  height: auto;
+}
+
+
+a {
+  color: inherit;
+  transition: color $trans-primary;
+  text-decoration: none;
+
+  @media (hover:hover) {
+    &:not(.button) {
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+}
+
+.sr-only {
+  @include sr-only;
+}
+
+//Titles && text
+p {
+  margin-bottom: 0;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+  font-weight: $weight-medium;
+  line-height: $headings-line-height;
+  margin-top: .5em;
+  margin-bottom: .85em;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+@each $name, $value in $titles {
+  #{$name}, .#{$name} {
+    font-size: #{map.get($titles-mob, $name)}px;
+    @include media-breakpoint-up(sm) {
+      font-size: #{$value}px;
+    }
+  }
+}
+
+//Container
+.container,
+.container-fluid {
+  width: 100%;
+  padding-right: $container-padding;
+  padding-left: $container-padding;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.container {
+  @each $breakpoint, $container-max-width in $container-max-widths {
+    @include media-breakpoint-up($breakpoint, $grid-breakpoints) {
+      max-width: $container-max-width;
+    }
+  }
+}
+
+// Visible media class
+@each $name, $grid-breakpoint in $grid-breakpoints {
+  @include media-breakpoint-up($name, $grid-breakpoints) {
+    .visible-#{$name} {
+      display: none;
+    }
+  }
+}
+
+// Hidden media class
+@each $name, $grid-breakpoint in $grid-breakpoints {
+  @include media-breakpoint-down($name, $grid-breakpoints) {
+    .hidden-#{$name} {
+      display: none;
+    }
+  }
+}
+
+.m-0 {
+  margin: 0 !important;
+}
+.mb-0 {
+  margin-bottom: 0 !important;
+}
+.w-full {
+  width: 100%;
+}

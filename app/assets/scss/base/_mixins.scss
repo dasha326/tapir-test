@@ -1,0 +1,108 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+
+// Функция для преобразования px в vw
+@function px-to-vw($pixels, $viewport-width: 1440px) {
+  $vw-value: math.div($pixels, $viewport-width) * 100;
+  @return #{$vw-value}vw;
+}
+
+// Добавление символа &, если не корневой селектор
+@mixin optional-at-root($selector) {
+  @at-root #{if(sass(not &): $selector; else: selector-append(&, $selector))} {
+    @content;
+  }
+}
+
+// Плейсхолдер для полей ввода
+@mixin placeholder() {
+  @include optional-at-root('::-webkit-input-placeholder') {
+    @content;
+  }
+
+  @include optional-at-root(':-ms-input-placeholder') {
+    @content;
+  }
+
+  @include optional-at-root('::-moz-placeholder') {
+    @content;
+  }
+}
+
+// Визуальное скрытие элемента
+@mixin sr-only() {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+// Круг
+@mixin circle($diameter, $radius: 50%) {
+  width: $diameter;
+  border-radius: $radius;
+  aspect-ratio: 1/1;
+}
+
+// Функции для работы с брейкпоинтами
+@function breakpoint-min($name, $breakpoints: $grid-breakpoints) {
+  $min: map.get($breakpoints, $name);
+  @return if(sass($min != 0): $min; else: null);
+}
+
+@function breakpoint-max($name, $breakpoints: $grid-breakpoints) {
+  $max: map.get($breakpoints, $name);
+  @return if(sass($max and $max > 0): $max - 0.02px; else: null);
+}
+
+@function breakpoint-infix($name, $breakpoints: $grid-breakpoints) {
+  @return if(sass(breakpoint-min($name, $breakpoints) == null): ""; else: "-#{$name}");
+}
+
+// Миксины для медиазапросов
+@mixin media-breakpoint-up($name, $breakpoints: $grid-breakpoints) {
+  $min: breakpoint-min($name, $breakpoints);
+  @if $min {
+    @media (min-width: $min) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin media-breakpoint-down($name, $breakpoints: $grid-breakpoints) {
+  $max: breakpoint-max($name, $breakpoints);
+  @if $max {
+    @media (max-width: $max) {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+@mixin media-breakpoint-between($lower, $upper, $breakpoints: $grid-breakpoints) {
+  $min: breakpoint-min($lower, $breakpoints);
+  $max: breakpoint-max($upper, $breakpoints);
+
+  @if $min != null and $max != null {
+    @media (min-width: $min) and (max-width: $max) {
+      @content;
+    }
+  } @else if $max == null {
+    @include media-breakpoint-up($lower, $breakpoints) {
+      @content;
+    }
+  } @else if $min == null {
+    @include media-breakpoint-down($upper, $breakpoints) {
+      @content;
+    }
+  }
+}

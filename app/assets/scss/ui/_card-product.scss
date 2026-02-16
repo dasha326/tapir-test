@@ -1,0 +1,50 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+.card-product {
+  position: relative;
+  &__like {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35px;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &:hover {
+      color: $color-primary;
+    }
+  }
+  &__picture {
+    aspect-ratio: 290/180;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  &__prices {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  &__price {
+    font-size: 24px;
+    font-weight: $weight-medium;
+  }
+  &__stock {
+    display: inline-block;
+    background-color: $color-bg;
+    color: $white;
+    font-weight: $weight-medium;
+    padding: 4px;
+    line-height: 1;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.12);
+
+  }
+  &__name {
+    font-size: 16px;
+    margin-top: 5px;
+  }
+}
